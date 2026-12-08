@@ -1239,4 +1239,16 @@ document
     }
   });
 
+// Phone field: digits only, 10 at most.
+document.querySelector('input[name="phone"]').addEventListener("input", function (event) {
+  var digits = event.target.value.replace(/\D/g, "");
+
+  // Drop the country code from a pasted number such as +91 98765 43210.
+  if (digits.length === 12 && digits.indexOf("91") === 0) {
+    digits = digits.slice(2);
+  }
+
+  event.target.value = digits.slice(0, 10);
+});
+
 updateAccount();
