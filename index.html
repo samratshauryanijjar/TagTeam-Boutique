@@ -14,7 +14,7 @@
   </head>
   <body>
     <div class="announcement">
-      <span> ✦ MASTER KARIGARS &middot; MADE TO MEASURE </span>
+      <span> ✦ MASTER KARIGARS &middot;MADE TO MEASURE </span>
       <span> PERSONALISED FITTING &middot; STUDIO APPOINTMENTS </span>
       <span> CRAFTED WITH CARE </span>
     </div>
@@ -33,6 +33,7 @@
         <a href="#appointment"> Appointments </a>
       </nav>
       <div class="header-actions">
+        <button class="theme-button" id="accountOpen">Login</button>
         <button
           aria-label="Toggle dark mode"
           class="theme-button"
@@ -42,11 +43,7 @@
           ☾
           <span> Dark mode </span>
         </button>
-        <button
-          aria-label="Open saved designs"
-          class="icon-button"
-          id="wishlistOpen"
-        >
+        <button aria-label="Open saved designs" class="icon-button" id="wishlistOpen">
           ♡
           <sup id="wishCount"> 0 </sup>
         </button>
@@ -54,11 +51,7 @@
           Bag
           <span id="cartCount"> 0 </span>
         </button>
-        <button
-          aria-label="Toggle navigation"
-          class="menu-toggle"
-          id="menuToggle"
-        >
+        <button aria-label="Toggle navigation" class="menu-toggle" id="menuToggle">
           ☰
         </button>
       </div>
@@ -74,8 +67,8 @@
             for you.
           </h1>
           <p class="hero-text">
-            Thoughtfully tailored pieces, timeless Indian artistry, and a fit
-            that feels unmistakably yours.
+            Thoughtfully tailored pieces, timeless Indian artistry, and a fit that feels
+            unmistakably yours.
           </p>
           <div class="hero-actions">
             <a class="gold-btn" href="#collections">
@@ -113,13 +106,11 @@
             <em> Your story in every stitch. </em>
           </h2>
           <p class="muted">
-            At TagTeam, every detail begins with you. From heirloom-inspired
-            bridalwear to occasion dressing, we bring together considered
-            fabrics, thoughtful design, and skilled tailoring.
+            At TagTeam, every detail begins with you. From heirloom-inspired bridalwear to
+            occasion dressing, we bring together considered fabrics, thoughtful design,
+            and skilled tailoring.
           </p>
-          <a class="under-link" href="#craft">
-            Meet our craftsmanship &nearrow;
-          </a>
+          <a class="under-link" href="#craft"> Meet our craftsmanship &nearrow; </a>
         </div>
         <div class="intro-art">
           <img
@@ -236,9 +227,7 @@
               <em> fall for. </em>
             </h2>
           </div>
-          <p class="muted">
-            Filter, compare, save, and add designs to your bag.
-          </p>
+          <p class="muted">Filter, compare, save, and add designs to your bag.</p>
         </div>
         <div class="catalogue-tools">
           <div class="filters" id="filters">
@@ -246,16 +235,10 @@
             <button class="filter" data-filter="Sarees">Sarees</button>
             <button class="filter" data-filter="Bridal">Bridal</button>
             <button class="filter" data-filter="Blouses">Blouses</button>
-            <button class="filter" data-filter="Suits">
-              Suits &amp; dresses
-            </button>
+            <button class="filter" data-filter="Suits">Suits &amp; dresses</button>
           </div>
           <div class="tool-right">
-            <input
-              id="search"
-              placeholder="Search designs&hellip;"
-              type="search"
-            />
+            <input id="search" placeholder="Search designs&hellip;" type="search" />
             <select aria-label="Sort catalogue" id="sort">
               <option value="featured">Featured</option>
               <option value="low">Price: low to high</option>
@@ -282,8 +265,7 @@
             <span> 01 </span>
             <h3>Custom design brief</h3>
             <p>
-              Share your occasion, preferred style, and timeline in the
-              appointment form.
+              Share your occasion, preferred style, and timeline in the appointment form.
             </p>
           </article>
           <article>
@@ -298,17 +280,13 @@
             <span> 03 </span>
             <h3>Budget planner</h3>
             <p>Estimate your outfit spend before you request a consultation.</p>
-            <button class="feature-link" id="budgetOpen">
-              Plan my budget &nearrow;
-            </button>
+            <button class="feature-link" id="budgetOpen">Plan my budget &nearrow;</button>
           </article>
           <article>
             <span> 04 </span>
             <h3>Recently viewed</h3>
             <p>Quickly revisit designs you have opened in the catalogue.</p>
-            <button class="feature-link" id="recentOpen">
-              View history &nearrow;
-            </button>
+            <button class="feature-link" id="recentOpen">View history &nearrow;</button>
           </article>
         </div>
       </section>
@@ -322,16 +300,13 @@
             <em> beautiful. </em>
           </h2>
           <p>
-            Need a custom fit or a design made just for you? Send a consultation
-            request.
+            Need a custom fit or a design made just for you? Send a consultation request.
           </p>
           <div class="service-note">
             ✦
             <span>
               <b> Personal appointments </b>
-              <small>
-                Consultation &middot; Measurements &middot; Design planning
-              </small>
+              <small> Consultation &middot; Measurements &middot; Design planning </small>
             </span>
           </div>
         </div>
@@ -376,11 +351,48 @@
             Save appointment request &nearrow;
           </button>
           <small id="formMessage">
-            Demo form: request is saved only in this browser.
+            Sign in as a customer to submit a demo request.
           </small>
         </form>
       </section>
     </main>
+    <section id="adminPanel" class="section account-panel" hidden>
+      <p class="eyebrow dark">TAGTEAM STUDIO / ADMIN</p>
+      <h2>Studio dashboard</h2>
+      <p id="adminStats"></p>
+      <button class="gold-btn" id="adminExit">Return to storefront</button>
+      <h3>Customer requests</h3>
+      <div id="adminRequests"></div>
+      <h3>Manage catalogue</h3>
+      <form id="designForm">
+        <input type="hidden" name="id" />
+        <div class="form-row">
+          <label>Design name<input name="name" required /></label
+          ><label
+            >Category<select name="category">
+              <option>Blouses</option>
+              <option>Sarees</option>
+              <option>Bridal</option>
+              <option>Suits</option>
+            </select></label
+          >
+        </div>
+        <div class="form-row">
+          <label>Price (₹)<input name="price" type="number" min="1" required /></label
+          ><label>Tag<input name="tag" required /></label>
+        </div>
+        <label>Description<textarea name="desc" required></textarea></label
+        ><label
+          >Image path (existing assets or HTTPS URL)<input
+            name="image"
+            value="assets/design-01.jpg"
+            required
+        /></label>
+        <button class="gold-btn" type="submit">Save design</button>
+        <button class="theme-button" type="reset">Clear form</button>
+      </form>
+      <div id="adminDesigns"></div>
+    </section>
     <footer>
       <a class="brand footer-brand" href="#home">
         <span class="brand-mark"> ✦ </span>
@@ -407,10 +419,7 @@
           <span> Subtotal </span>
           <strong id="cartTotal"> ₹0 </strong>
         </div>
-        <p>
-          Custom stitching and final pricing may be confirmed during
-          consultation.
-        </p>
+        <p>Custom stitching and final pricing may be confirmed during consultation.</p>
         <button class="gold-btn full" id="checkoutBtn">
           Continue to enquiry &nearrow;
         </button>
